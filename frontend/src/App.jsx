@@ -36,9 +36,9 @@ function App() {
 
     return (
         <div className="min-h-screen bg-gray-100 p-8">
+            <h1 className="mb-6 text-5xl font-bold">Helpdesk Lite</h1>
             <CreateTicket onTicketCreated={() => fetchTickets(statusFilter)} />
 
-            <h1 className="mb-6 text-3xl font-bold">Helpdesk Lite</h1>
 
             {loading ? (
                 <p>Loading...</p>

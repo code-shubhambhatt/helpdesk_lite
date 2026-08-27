@@ -5,7 +5,7 @@ function TicketList({tickets, onTicketUpdated}){
         <div>
             {tickets.map((ticket) => (
                 <TicketCard
-                    key={tickets.id}
+                    key={ticket.id}
                     ticket={ticket}
                     onTicketUpdated={onTicketUpdated}
 

@@ -5,6 +5,7 @@ function CreateTicket({onTicketCreated}) {
    const [description, setDescription] = useState("")
    const [priority, setPriority] = useState('Medium')
    const [formError, setFormError] = useState("")
+   
 
    const handleSubmit= async (e)=> {
       e.preventDefault()
@@ -22,6 +23,11 @@ function CreateTicket({onTicketCreated}) {
          },
          body:JSON.stringify({title, description, priority})
       })
+      if (!response.ok) {
+         const errorData = await response.json()
+         setFormError(errorData.detail || "Failed to create ticket")
+         return
+         }
 
       onTicketCreated()
       
@@ -41,7 +47,7 @@ function CreateTicket({onTicketCreated}) {
          <input
             id="title"
             type="text"
-            placeholder="Title"
+            placeholder="Title"s
             className="mb-3 w-full rounded border p-2"
             onChange={(e)=>setTitle(e.target.value)}
             value={title}
